@@ -27,6 +27,9 @@ export default function RootLayout({ children }) {
     name: 'Studio Michi',
     url: 'https://studiomichi.co',
     description: 'Studio Michi is a Seattle floral studio creating custom flower bouquets and arrangements for everyday moments.',
+    publisher: {
+      '@id': 'https://studiomichi.co/#organization',
+    },
     potentialAction: {
       '@type': 'SearchAction',
       target: 'https://studiomichi.co/?q={search_term_string}',
@@ -36,7 +39,8 @@ export default function RootLayout({ children }) {
 
   const businessSchema = {
     '@context': 'https://schema.org',
-    '@type': 'Florist',
+    '@id': 'https://studiomichi.co/#organization',
+    '@type': ['Organization', 'Florist'],
     name: 'Studio Michi',
     description: 'Studio Michi is a Seattle floral studio creating custom flower bouquets and arrangements for everyday moments.',
     url: 'https://studiomichi.co',
