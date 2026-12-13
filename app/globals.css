@@ -784,21 +784,17 @@ select {
   }
 }
 
-.events-process {
+.events-offerings {
   display: grid;
   gap: 1.25rem;
 }
 
-.events-process-list {
+.events-offerings-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: event-step;
 
-  li {
+  .events-offering-card {
     display: grid;
     align-content: start;
     justify-items: start;
@@ -806,19 +802,6 @@ select {
     padding: 1.5rem;
     background: var(--color-surface);
     border: 1px solid var(--color-border);
-    counter-increment: event-step;
-  }
-
-  li::before {
-    content: counter(event-step, decimal-leading-zero);
-    display: grid;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    background: var(--color-accent-soft);
-    color: var(--color-accent-strong);
-    font-weight: 700;
-    border-radius: 50%;
   }
 
   h3 {
@@ -1278,26 +1261,8 @@ select {
     gap: 1.5rem;
   }
 
-  .events-process-list {
-    grid-auto-columns: 86%;
-    grid-auto-flow: column;
-    grid-template-columns: none;
-    min-width: 0;
-    max-width: 100%;
-    overflow-x: auto;
-    padding-bottom: 0.75rem;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-
-    li {
-      position: relative;
-      scroll-snap-align: start;
-      transition: opacity 180ms ease-in-out;
-    }
-
-    li:not(:first-child):not(.is-visible) {
-      opacity: 0.68;
-    }
+  .events-offerings-grid {
+    grid-template-columns: 1fr;
   }
 
   .events-intro-image,

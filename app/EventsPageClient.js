@@ -63,7 +63,7 @@ const inquirySteps = [
   {
     name: 'planner',
     label: 'Your event planner\'s name and contact',
-    required: true,
+    required: false,
     type: 'text',
     placeholder: "Your planner's name and website or social media handle.",
   },
@@ -114,7 +114,6 @@ function getLocalDateValue() {
 }
 
 export default function EventsPageClient() {
-  const processListRef = useRef(null);
   const formFieldRef = useRef(null);
   const [activeFormStep, setActiveFormStep] = useState(0);
   const [inquiry, setInquiry] = useState(
@@ -128,26 +127,6 @@ export default function EventsPageClient() {
     if (!window.matchMedia('(max-width: 640px)').matches) return;
     formFieldRef.current?.focus();
   }, [activeFormStep]);
-
-  useEffect(() => {
-    const processList = processListRef.current;
-    if (!processList) return undefined;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
-            entry.target.classList.add('is-visible');
-          }
-        });
-      },
-      { root: processList, threshold: 0.5 },
-    );
-
-    processList.querySelectorAll('li').forEach((step) => observer.observe(step));
-
-    return () => observer.disconnect();
-  }, []);
 
   const getQuantity = (id) => (
     Number.isFinite(quantities[id]) ? quantities[id] : 0
@@ -283,41 +262,32 @@ export default function EventsPageClient() {
         <p className="eyebrow">Now booking for 2027 moments</p>
         <h1>Events & Gatherings</h1>
         <p>
-          We offer floral design for intimate celebrations and gatherings, including small weddings and private events. From an elopement bouquet to the finishing touches for a dinner with your favorite people, we'll help bring your day to life.
+          We offer full-service floral design and a la carte florals for intimate celebrations and gatherings, including small weddings and private events. From an elopement bouquet to the finishing touches for a dinner with your favorite people, we'll help bring your day to life.
         </p>
       </div>
 
-      <section className="events-process" aria-labelledby="events-process-title">
+      <section className="events-offerings" aria-labelledby="events-offerings-title">
         <div className="section-header">
-          <h2 id="events-process-title">How it works</h2>
+          <h2 id="events-offerings-title">Offerings</h2>
         </div>
-        <ol className="events-process-list" ref={processListRef}>
-          <li>
-            <h3>Inquiry</h3>
-            <p>
-              Share your event date, details and the floral pieces you have
-              in mind using the inquiry form below. We'll reach out within 1 business day to confirm availability and get more details about your vision.
-            </p>
-          </li>
-          <li>
-            <h3>Proposal</h3>
-            <p>
-              We'll email you a personalized floral proposal and contract with floral details and prices, including a brief moodboard, within 3 business days. A complimentary one-on-one call to go over the proposal is available upon request. Your date is held for 7 days after receiving your proposal.
-            </p>
-          </li>
-          <li>
-            <h3>Reservation</h3>
-            <p>
-              When you're ready, your date is secured with a 20% non-refundable deposit (or $500, whichever is lower) and a signed contract.
-            </p>
-          </li>
-          <li>
-            <h3>Celebrate</h3>
-            <p>
-              You'll get a more detailed floral moodboard specific to your venue and we'll handle the floral details and work with your planner or vendors. We'll be available to answer any questions leading up to your event. On the day of the event, we'll manage set-up, installation and tear-down (as needed) so you can enjoy your day!
-            </p>
-          </li>
-        </ol>
+        <div className="events-offerings-grid">
+          <article className="events-offering-card">
+            <h3>Full Service Design</h3>
+            <ul>
+              <li>60-minute consultation</li>
+              <li>Custom moodboard and proposal</li>
+              <li>Delivery, set-up, installation and tear-down</li>
+            </ul>
+          </article>
+          <article className="events-offering-card">
+            <h3>A La Carte Florals</h3>
+            <ul>
+              <li>30-minute consultation</li>
+              <li>Custom moodboard and proposal</li>
+              <li>Complementary pick-up or delivery for a fee</li>
+            </ul>
+          </article>
+        </div>
       </section>
 
       <section className="events-form-section" id="event-inquiry" aria-labelledby="event-inquiry-title">
