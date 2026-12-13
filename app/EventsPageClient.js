@@ -9,7 +9,7 @@ const arrangementOptions = [
   { id: 'wedding-party-bouquet', label: 'Wedding party bouquet', price: 150 },
   { id: 'aisle-piece', label: 'Aisle piece', price: 250 },
   { id: 'ground meadow', label: 'Ground meadow', price: 1500 },
-  { id: 'arch', label: 'Arch', price: 2000 },
+  { id: 'arch', label: 'Partial arch', price: 1500 },
   { id: 'statement-piece', label: 'Statement piece (bar, welcome)', price: 250 },
   { id: 'centerpiece', label: 'Centerpiece', price: 225 },
   { id: 'pin-frog-arrangement', label: 'Pin frog arrangement', price: 50 },
