@@ -61,7 +61,7 @@ const faqSections = [
     faqs: [
       {
         question: 'How do I get started with event flowers?',
-        answer: <>Submit the <Link href="/seattle-events#event-inquiry" onClick={() => trackEvent('navigation_click_Events', 'internal_link', { destination: '/seattle-events#event-inquiry' })}>event inquiry form</Link> and we'll follow up with a personalized proposal. A non-refundable deposit and signed contract is required to secure your event date.</>,
+        answer: <>Submit the <Link href="/seattle-events#event-inquiry" onClick={() => trackEvent('navigation_click_Events', 'internal_link', { destination: '/seattle-events#event-inquiry' })}>event inquiry form</Link> and we'll follow up with a personalized proposal. A non-refundable deposit and signed contract is required to secure your event date for full service floral design.</>,
       },
       {
         question: 'How far in advance should I inquire about my event?',
@@ -77,12 +77,11 @@ const faqSections = [
       },
       {
         question: 'What type of events do you design for?',
-        answer: 'We design for intimate gatherings and private events including micro-weddings, elopements, engagement shoots, birthday parties, anniversaries, baby showers, retirement parties, private dinners and more.',
+        answer: 'We offer full service floral design and a la carte florals for intimate gatherings and private events including micro-weddings, elopements, engagement shoots, birthday parties, anniversaries, baby showers, retirement parties, private dinners and more.',
       },
       {
         question: 'What locations do you serve?',
-        answer: 'We offer floral design for intimate gatherings and events in and around the Seattle area, including Shoreline, Kirkland, Ballard, West Seattle, Bellevue, Redmond, Renton, Kent, etc. For travel over 20+ miles outside of our studio, a $2/mile fee applies. If your event is outside of the Seattle area, please reach out to us and we\'ll do our best to accommodate your event. We also offer pick-up for personal flowers.',
-      },
+        answer: 'We offer full service floral design for intimate gatherings and events in and around the Seattle area, including Shoreline, Kirkland, Ballard, West Seattle, Bellevue, Redmond, Renton, Kent, etc. For travel over 20+ miles outside of our studio, a $2/mile fee applies. We also offer a la carte florals for complementary pick-up or delivery for a fee.'},
     ],
   },
   {
