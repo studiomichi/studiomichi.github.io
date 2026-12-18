@@ -1,7 +1,6 @@
 'use client';
 
 import {
-  flowerOrderHref,
   generalInquiryHref,
   studioEmailAddress,
 } from './utils/contactEmail';
@@ -30,7 +29,7 @@ export default function ContactPageClient() {
       <div>
         <h3>For flower orders</h3>
         <p>Fill out our flower order form with your contact information, desired bouquet or arrangement style (classic or signature), any specific color/flower preferences, and your preferred pick-up or delivery date.</p>
-        <a className="button contact-button" href={flowerOrderHref} target="_blank" rel="noopener noreferrer" aria-label="Open the flower order form in a new tab" onClick={() => trackEvent('external_link_click_flowerorderform', 'external_link', { destination: flowerOrderHref })}>Flower order form</a>
+        <a className="button contact-button" href="/shop-flowers#flower-order" aria-label="Go to the flower order form" onClick={() => trackEvent('navigation_click_flowerorder', 'internal_link', { destination: '/shop-flowers#flower-order' })}>Flower order form</a>
       </div>
 
       <div>

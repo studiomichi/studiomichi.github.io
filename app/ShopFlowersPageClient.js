@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { buildMailtoLink, studioEmailAddress } from './utils/contactEmail';
 
 const trackEvent = (action, category, extraData = {}) => {
   if (typeof window === 'undefined' || !window.gtag) return;
@@ -28,9 +29,7 @@ const serviceItems = [
       { label: 'Classic (starting from $100)', text: 'Our just-because bouquet full of seasonal blooms and greenery to bring a little joy and beauty into everyday moments.' },
       { label: 'Signature (starting from $180)', text: 'Our signature bouquet featuring a beautiful mix of seasonal and premium blooms, thoughtfully designed to make someone feel truly special.' },
     ],
-    ctaHref: 'https://forms.gle/h1W7MgCtVth4PZSr9',
     ctaLabel: 'Inquire',
-    ctaEventName: 'external_link_click_inquirebouquets',
     images: [
       { src: '/images/orange-summer-bouquet1.jpg', alt: 'A hand-tied classic bouquet with warm-toned summer blooms wrapped in orange and cream paper with an orange ribbon. Seasonal flowers featured include orange marigolds, deep red dahlias, chocolate cosmos, orange and red rudbeckia, yellow solidago, and deep red carnations.', caption: 'Classic bouquet' },
       { src: '/images/orange-summer-bouquet3.jpg', alt: 'A hand-tied classic bouquet featuring orange marigolds, yellow and peach dahlias, yellow solidago, and peach roses wrapped in peachy and white wrapping paper and tied with a light orange ribbon.', caption: 'Classic bouquet' },
@@ -46,9 +45,7 @@ const serviceItems = [
       { label: 'Classic (starting from $100)', text: 'Our classic arrangement of fresh blooms and lush greenery designed to brighten and bring an extra bit of joy to your space.' },
       { label: 'Signature (starting from $200)', text: 'Our signature arrangement is perfect if you need a bit more of a statement piece for your space or if you\'re hosting.' },
     ],
-    ctaHref: 'https://forms.gle/h1W7MgCtVth4PZSr9',
     ctaLabel: 'Inquire',
-    ctaEventName: 'external_link_click_inquirearrangements',
     images: [
       { src: '/images/pink-peony-arrangement.jpg', alt: 'A signature flower arrangement with romantic lush garden vibes featuring pink peonies, pink and cream ranunculus, cream and yellow butterfly ranunculus, pink sweetpea vines, and white scabiosas.', caption: 'Signature arrangement' },
       { src: '/images/dahlia-meadow-arrangement.jpg', alt: 'A classic flower arrangement giving meadowy vibes featuring flowy ferns, yellow solidago, peachy dahlias, purple campanula bellflowers, and orange-red coreopsis.', caption: 'Classic arrangement' },
@@ -64,14 +61,94 @@ const serviceItems = [
     bulletList: [
       { label: 'Classic (starting from $100)', text: 'Our classic arrangement of fresh blooms and lush greenery designed to brighten and bring an extra bit of joy to your space.' },
     ],
-    ctaHref: 'https://forms.gle/h1W7MgCtVth4PZSr9',
     ctaLabel: 'Inquire',
-    ctaEventName: 'external_link_click_inquiresubscriptions',
     images: [
       { src: '/images/dahlia-meadow-arrangement2.jpg', alt: 'A classic flower arrangement giving meadowy vibes featuring flowy ferns, yellow solidago, peachy dahlias and purple scabiosas.', caption: 'Classic arrangement' },
       { src: '/images/fall-dahlia-arrangement.jpg', alt: 'A classic flower arrangement with orange and burgundy dahlias, marigolds and carnations.', caption: 'Classic arrangement' }
     ],
   }
+];
+
+// Returns the minimum date for flower orders (5 days from today)
+function getMinimumOrderDate() {
+  const date = new Date();
+  date.setDate(date.getDate() + 5);
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+
+  return `${year}-${month}-${day}`;
+}
+
+const flowerOrderFields = [
+  { name: 'name', label: 'Full name', autoComplete: 'name', required: true },
+  { name: 'email', label: 'Email', type: 'email', autoComplete: 'email', required: true },
+  { name: 'phone', label: 'Phone', type: 'tel', autoComplete: 'tel', required: true },
+  {
+    name: 'arrangement',
+    label: 'Flower order',
+    required: true,
+    placeholder: 'Select an arrangement',
+    options: [
+      'Classic bouquet',
+      'Signature bouquet',
+      'Classic arrangement',
+      'Signature arrangement',
+      'Subscription arrangement',
+    ],
+  },
+  {
+    name: 'colorPreferences',
+    label: 'Color preferences',
+    required: true,
+    placeholder: 'Select a color palette',
+    options: ['Soft pastels', 'White and green', 'Monochromatic', 'Other (please specify in additional notes)'],
+  },
+  {
+    name: 'fulfillment',
+    label: 'Pick-up or delivery',
+    required: true,
+    placeholder: 'Select pick-up or delivery',
+    options: ['Pick-up', 'Delivery'],
+  },
+  {
+    name: 'date',
+    label: 'Preferred pick-up or delivery date',
+    type: 'date',
+    required: true,
+  },
+  {
+    name: 'timeFrame',
+    label: 'Preferred time frame',
+    placeholder: 'For example, 10am-12pm',
+    required: true,
+  },
+  {
+    name: 'deliveryAddress',
+    label: 'Delivery address',
+    autoComplete: 'street-address',
+    required: true,
+    showForDelivery: true,
+  },
+  {
+    name: 'deliveryNotes',
+    label: 'Delivery notes',
+    required: true,
+    placeholder: 'E.g., leave at front door or frontdesk, call at door, etc.',
+    showForDelivery: true,
+  },
+  {
+    name: 'referralSource',
+    label: 'How did you hear about me?',
+    placeholder: 'Select an option',
+    options: ['Google', 'Instagram', 'Pinterest', 'TikTok', 'Word of mouth', 'Other'],
+  },
+  {
+    name: 'notes',
+    label: 'Additional notes or requests',
+    type: 'textarea',
+    placeholder: 'Share your color preferences, the vibe you have in mind, or flower preferences. Specific flowers depend on seasonal and market availability.',
+  },
 ];
 
 function ServiceCarousel({ images, title }) {
@@ -135,6 +212,130 @@ function ServiceCarousel({ images, title }) {
 }
 
 export default function ShopFlowersPageClient() {
+  const formFieldRef = useRef(null);
+  const hasTrackedOrderStart = useRef(false);
+  const [activeFormStep, setActiveFormStep] = useState(0);
+  const [order, setOrder] = useState(
+    Object.fromEntries(flowerOrderFields.map(({ name }) => [name, ''])),
+  );
+  const visibleOrderFields = flowerOrderFields.filter(
+    (field) => !field.showForDelivery || order.fulfillment === 'Delivery',
+  );
+  const currentFormStep = visibleOrderFields[activeFormStep];
+  const formProgress = Math.round(((activeFormStep + 1) / visibleOrderFields.length) * 100);
+
+  useEffect(() => {
+    if (!window.matchMedia('(max-width: 640px)').matches) return;
+    formFieldRef.current?.focus();
+  }, [activeFormStep]);
+
+  const updateOrder = (event) => {
+    const { name, value } = event.target;
+    if (!hasTrackedOrderStart.current && window.gtag) {
+      hasTrackedOrderStart.current = true;
+      trackEvent('start_flower_order_inquiry', 'form');
+    }
+    setOrder((currentOrder) => ({ ...currentOrder, [name]: value }));
+  };
+
+  const renderOrderField = (field, ref) => (
+    <label className="events-field" key={field.name}>
+      <span>
+        {field.label}
+        {field.required && <span aria-hidden="true"> *</span>}
+      </span>
+      {field.options ? (
+        <select
+          ref={ref}
+          name={field.name}
+          value={order[field.name]}
+          onChange={updateOrder}
+          required={field.required}
+        >
+          <option value="" disabled>{field.placeholder}</option>
+          {field.options.map((option) => (
+            <option value={option} key={option}>{option}</option>
+          ))}
+        </select>
+      ) : field.type === 'textarea' ? (
+        <textarea
+          ref={ref}
+          name={field.name}
+          value={order[field.name]}
+          onChange={updateOrder}
+          rows="5"
+          placeholder={field.placeholder}
+          required={field.required}
+        />
+      ) : (
+        <input
+          ref={ref}
+          name={field.name}
+          type={field.type || 'text'}
+          autoComplete={field.autoComplete}
+          min={field.type === 'date' ? getMinimumOrderDate() : undefined}
+          value={order[field.name]}
+          onChange={updateOrder}
+          placeholder={field.placeholder}
+          required={field.required}
+        />
+      )}
+    </label>
+  );
+
+  const handleOrderSubmit = (event) => {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    const isMobile = window.matchMedia('(max-width: 640px)').matches;
+    if (isMobile) {
+      if (!formFieldRef.current?.reportValidity()) return;
+      if (activeFormStep < visibleOrderFields.length - 1) {
+        setActiveFormStep((currentStep) => currentStep + 1);
+        return;
+      }
+    } else {
+      const invalidField = Array.from(
+        form.querySelectorAll(
+          '.events-form-desktop input, .events-form-desktop select, .events-form-desktop textarea',
+        ),
+      ).find((field) => !field.checkValidity());
+
+      if (invalidField) {
+        invalidField.reportValidity();
+        return;
+      }
+    }
+
+    const body = [
+      `Full name: ${order.name}`,
+      `Email: ${order.email}`,
+      `Phone: ${order.phone}`,
+      `Flower order: ${order.arrangement}`,
+      `Pick-up or delivery: ${order.fulfillment}`,
+      ...(order.fulfillment === 'Delivery'
+        ? [
+          `Delivery address: ${order.deliveryAddress}`,
+          `Delivery notes: ${order.deliveryNotes}`,
+        ]
+        : []),
+      `Preferred date: ${order.date}`,
+      `Preferred time frame: ${order.timeFrame}`,
+      `Additional notes or requests: ${order.notes}`,
+      `How did you hear about me?: ${order.referralSource}`,
+    ].join('\n\n');
+
+    trackEvent('submit_flower_order_inquiry', 'form', {
+      flower_order: order.arrangement,
+      fulfillment: order.fulfillment,
+    });
+
+    window.location.href = buildMailtoLink({
+      subject: 'Flower Order Inquiry',
+      body,
+    });
+  };
+
   return (
     <section className="page page-services">
       <div className="section-header">
@@ -167,16 +368,10 @@ export default function ShopFlowersPageClient() {
               <p><b>{item.disclaimerNote || disclaimerNote}</b></p>
               <br/>
               <a
-                href={item.ctaHref}
+                href="#flower-order"
                 className="button"
                 aria-label={`Inquire about ${item.title.toLowerCase()}`}
-                target={item.ctaIsExternal === false ? undefined : '_blank'}
-                rel={item.ctaIsExternal === false ? undefined : 'noopener noreferrer'}
-                onClick={() => trackEvent(
-                  item.ctaIsExternal === false ? 'navigation_click_eventinquiry' : item.ctaEventName,
-                  item.ctaIsExternal === false ? 'internal_link' : 'external_link',
-                  { destination: item.ctaHref },
-                )}
+                onClick={() => trackEvent('navigation_click_flowerorder', 'internal_link', { destination: '#flower-order' })}
               >
                 {item.ctaLabel}
               </a>
@@ -185,6 +380,73 @@ export default function ShopFlowersPageClient() {
           </article>
         ))}
       </div>
+        <br/>
+      <section
+        className="events-form-section"
+        id="flower-order"
+        aria-labelledby="flower-order-title"
+      >
+        <div className="section-header">
+          <h2 id="flower-order-title">Flower order form</h2>
+          <p>
+            Tell us what you&apos;re looking for and we&apos;ll follow up about
+            availability, payment and next steps. Orders are available for scheduled
+            pick-up or delivery; delivery fees may apply.
+          </p>
+        </div>
+
+        <form className="events-form" onSubmit={handleOrderSubmit} noValidate>
+          <div className="events-form-desktop">
+            <div className="events-form-grid">
+              {visibleOrderFields.map((field) => renderOrderField(field))}
+            </div>
+            <div className="events-form-submit">
+              <button className="button" type="submit">Prepare order email</button>
+              <p>
+                This opens your email app with the order details for you to
+                review and send. You can also email us at{' '}
+                <a href={`mailto:${studioEmailAddress}`}>{studioEmailAddress}</a>.
+              </p>
+            </div>
+          </div>
+
+          <div className="events-form-mobile">
+            <div
+              className="events-form-progress-track"
+              role="progressbar"
+              aria-label="Flower order form progress"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={formProgress}
+              aria-valuetext={`${formProgress}% complete`}
+            >
+              <span style={{ width: `${formProgress}%` }} />
+            </div>
+            {renderOrderField(currentFormStep, formFieldRef)}
+            <div className="events-form-submit">
+              <div className="events-form-navigation">
+                {activeFormStep > 0 && (
+                  <button
+                    className="button events-form-back"
+                    type="button"
+                    onClick={() => setActiveFormStep((currentStep) => currentStep - 1)}
+                  >
+                    Back
+                  </button>
+                )}
+                <button className="button" type="submit">
+                  {activeFormStep === visibleOrderFields.length - 1 ? 'Prepare order email' : 'Continue'}
+                </button>
+              </div>
+              <p>
+                This opens your email app with the order details for you to
+                review and send. You can also email us at{' '}
+                <a href={`mailto:${studioEmailAddress}`}>{studioEmailAddress}</a>.
+              </p>
+            </div>
+          </div>
+        </form>
+      </section>
     </section>
   );
 }

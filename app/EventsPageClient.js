@@ -115,6 +115,7 @@ function getLocalDateValue() {
 
 export default function EventsPageClient() {
   const formFieldRef = useRef(null);
+  const hasTrackedInquiryStart = useRef(false);
   const [activeFormStep, setActiveFormStep] = useState(0);
   const [inquiry, setInquiry] = useState(
     Object.fromEntries(inquirySteps.map(({ name }) => [name, ''])),
@@ -156,6 +157,10 @@ export default function EventsPageClient() {
 
   const updateInquiry = (event) => {
     const { name, value } = event.target;
+    if (!hasTrackedInquiryStart.current && window.gtag) {
+      hasTrackedInquiryStart.current = true;
+      trackEvent('start_event_inquiry', 'form');
+    }
     setInquiry((currentInquiry) => ({ ...currentInquiry, [name]: value }));
   };
 

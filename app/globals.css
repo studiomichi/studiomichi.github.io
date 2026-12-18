@@ -892,6 +892,7 @@ select {
 
 .events-field {
   display: grid;
+  align-content: start;
   gap: 0.45rem;
   color: var(--color-text);
   font-weight: 600;
