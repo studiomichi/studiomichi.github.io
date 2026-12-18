@@ -40,8 +40,6 @@ export const ceramicsInquiry = {
   body: '',
 };
 
-export const flowerOrderHref = 'https://forms.gle/h1W7MgCtVth4PZSr9';
-
 export const flowerCollabHref = buildMailtoLink({
   subject: flowerCollabInquiry.subject,
   body: flowerCollabInquiry.body,
