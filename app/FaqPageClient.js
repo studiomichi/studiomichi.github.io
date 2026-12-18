@@ -23,7 +23,7 @@ const faqSections = [
       },
       {
         question: 'What\'s the ordering process?',
-        answer: 'Our inquiry link will take you to our flower order form. Please complete and submit the form and we\'ll get back to you within 1-3 business days about your order, discuss any preferences and limitations and send the payment details. Once payment is received, we\'ll confirm your order and schedule your pick-up or delivery date and time.',
+        answer: <>Please complete and submit the <Link href="/shop-flowers#flower-order" onClick={() => trackEvent('navigation_click_flowerorder', 'internal_link', { destination: '/shop-flowers#flower-order' })}>flower order form</Link> and we&apos;ll get back to you about your order, discuss any preferences and limitations and send the payment details. Once payment is received, we&apos;ll confirm your order and schedule your pick-up or delivery date and time.</>,
       },
       {
         question: 'How does the subscription service work?',
