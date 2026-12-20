@@ -246,19 +246,21 @@ export default function EventsPageClient() {
       return;
     }
 
+    // Event inquiry email body
     const body = [
       `Name: ${inquiry.name}`,
       `Email: ${inquiry.email}`,
       `Phone: ${inquiry.phone}`,
       `Event type: ${inquiry.eventType}`,
       `Event date: ${inquiry.eventDate}`,
-      `Planning stage: ${inquiry.planningStage}`,
-      `Planner: ${inquiry.planner}`,
-      `How did you hear about us?: ${inquiry.referralSource}`,
       `Venue or location: ${inquiry.location}`,
-      `Estimated guest count: ${inquiry.guestCount}`,
+      `Floral offering: ${inquiry.floralOffering}`,
       `Floral investment: ${inquiry.floralInvestment}`,
-      `Color, style, or other notes: ${inquiry.notes}`,
+      `Estimated guest count: ${inquiry.guestCount}`,
+      `Planning stage: ${inquiry.planningStage}`,
+      `Planner contact: ${inquiry.planner}`,
+      `How did you hear about us?: ${inquiry.referralSource}`,
+      `Other details: ${inquiry.notes}`,
     ].join('\n\n');
 
     trackEvent('submit_event_inquiry', 'form', {
@@ -358,11 +360,13 @@ export default function EventsPageClient() {
                   {activeFormStep === inquirySteps.length - 1 ? 'Prepare email' : 'Continue'}
                 </button>
               </div>
-              <p>
-                This opens your email app with the inquiry details for you to
-                review and send. You can also email us at{' '}
-                <a href={`mailto:${studioEmailAddress}`}>{studioEmailAddress}</a>.
-              </p>
+              {activeFormStep === inquirySteps.length - 1 && (
+                <p>
+                  This opens your email app with the inquiry details for you to
+                  review and send. You can also email us at{' '}
+                  <a href={`mailto:${studioEmailAddress}`}>{studioEmailAddress}</a>.
+                </p>
+              )}
             </div>
           </div>
         </form>
