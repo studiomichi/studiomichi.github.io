@@ -31,7 +31,7 @@ const faqSections = [
       },
       {
         question: 'Where do you deliver?',
-        answer: 'We offer complimentary delivery within 10 miles of our studio near Central District (Friday - Saturday between 10am - 1pm) (including Madrona, Leschi, First Hill, Queen Anne, Columbia City, Mercer Island, etc.). For delivery outside of this location and time range, a fee may apply (starting from $10 based on zip code). All orders are available for scheduled complimentary pick-up from our studio (Thursday - Saturday between 10am - 7pm).',
+        answer: 'We offer complimentary delivery within 10 miles of our studio near Central District (Wednesday - Saturday between 10am - 1pm) (including Madrona, Leschi, First Hill, Queen Anne, Columbia City, Mercer Island, etc.). For delivery outside of this location and time range, a fee may apply (starting from $10 based on zip code). All orders are available for scheduled complimentary pick-up from our studio (Wednesday - Saturday between 10am - 7pm).',
       },
       {
         question: 'What flowers will I receive?',
