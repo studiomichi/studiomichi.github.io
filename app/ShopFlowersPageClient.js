@@ -457,11 +457,13 @@ export default function ShopFlowersPageClient() {
       }
     }
 
+    // Flower order inquiry email body
     const body = [
-      `Full name: ${order.name}`,
+      `Name/sender: ${order.name}`,
       `Email: ${order.email}`,
       `Phone: ${order.phone}`,
       `Flower order: ${order.arrangement}`,
+      `Color preferences: ${order.colorPreferences}`,
       `Budget: ${order.budget}`,
       `Pick-up or delivery: ${order.fulfillment}`,
       ...(order.fulfillment === 'Delivery'
@@ -470,7 +472,6 @@ export default function ShopFlowersPageClient() {
           `Delivery notes: ${order.deliveryNotes}`,
           `Recipient name: ${order.recipientName}`,
           `Card message: ${order.cardMessage}`,
-          `Signed/From: ${order.signedFrom}`,
         ]
         : []),
       ...(order.fulfillment === 'Pick-up'
@@ -480,7 +481,6 @@ export default function ShopFlowersPageClient() {
             ? [
               `Recipient name: ${order.recipientName}`,
               `Card message: ${order.cardMessage}`,
-              `Signed/From: ${order.signedFrom}`,
             ]
             : []),
         ]
@@ -530,7 +530,7 @@ export default function ShopFlowersPageClient() {
               {visibleOrderFields.map((field) => renderOrderField(field))}
             </div>
             <div className="events-form-submit">
-              <button className="button" type="submit">Prepare order email</button>
+              <button className="button" type="submit">Prepare email</button>
               <p>
                 This opens your email app with the order details for you to
                 review and send. You can also email us at{' '}
