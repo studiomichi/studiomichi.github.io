@@ -19,7 +19,7 @@ const arrangementOptions = [
 const inquirySteps = [
   { name: 'name', label: 'Full name', autoComplete: 'name', required: true },
   { name: 'email', label: 'Email', type: 'email', autoComplete: 'email', required: true },
-  { name: 'phone', label: 'Phone', type: 'tel', autoComplete: 'tel' },
+  { name: 'phone', label: 'Phone', type: 'tel', autoComplete: 'tel', required: true },
   { name: 'eventDate', label: 'Event date', type: 'date', required: true },
   {
     name: 'eventType',
@@ -36,6 +36,29 @@ const inquirySteps = [
   },
   { name: 'location', label: 'Event/venue location', autoComplete: 'street-address', required: true },
   {
+    name: 'floralOffering',
+    label: 'Floral offering',
+    required: true,
+    placeholder: 'Select a floral offering',
+    options: [
+      ['Full service design', 'Full service design'],
+      ['A la carte florals', 'A la carte florals'],
+    ],
+  },
+  {
+    name: 'floralInvestment',
+    label: 'Floral investment',
+    required: true,
+    placeholder: 'Select a range',
+    options: [
+      ['300-1000', '$300 - $1,000'],
+      ['1000-2000', '$1,000 - $2,000'],
+      ['2000-5000', '$2,000 - $5,000'],
+      ['5000+', '$5,000+'],
+    ],
+  },
+  { name: 'guestCount', label: 'Approximate guest count', type: 'number', min: 1, max: 100, required: true },
+  {
     name: 'planningStage',
     label: 'Where are you in the planning process?',
     required: true,
@@ -45,6 +68,13 @@ const inquirySteps = [
       ['Date and venue are booked', 'Comparing between a few florists'],
       ['Actively planning the details', 'Ready to book!'],
     ],
+  },
+  {
+    name: 'planner',
+    label: 'Your event planner\'s name and contact',
+    required: false,
+    type: 'text',
+    placeholder: "Your planner's name and website or social media handle.",
   },
   {
     name: 'referralSource',
@@ -61,30 +91,10 @@ const inquirySteps = [
     ],
   },
   {
-    name: 'planner',
-    label: 'Your event planner\'s name and contact',
-    required: false,
-    type: 'text',
-    placeholder: "Your planner's name and website or social media handle.",
-  },
-  { name: 'guestCount', label: 'Approximate guest count', type: 'number', min: 1, max: 100, required: true },
-  {
-    name: 'floralInvestment',
-    label: 'Floral investment',
-    required: true,
-    placeholder: 'Select a range',
-    options: [
-      ['300-1000', '$300 - $1,000'],
-      ['1000-2000', '$1,000 - $2,000'],
-      ['2000-5000', '$2,000 - $5,000'],
-      ['5000+', '$5,000+'],
-    ],
-  },
-  {
     name: 'notes',
     label: 'Other details',
     type: 'textarea',
-    placeholder: "Share your stylistic direction, color palette, floral pieces you're looking for, or any questions you have.",
+    placeholder: "Share your stylistic direction, color palette, floral pieces you're looking for, Pinterest links or any questions you have.",
   },
 ];
 

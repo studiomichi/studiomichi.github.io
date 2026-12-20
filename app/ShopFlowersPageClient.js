@@ -13,11 +13,34 @@ const trackEvent = (action, category, extraData = {}) => {
   });
 };
 
-const orderDeliveryNote = 'All orders are available for scheduled complimentary pick-up in Seattle/Central District (Thursday - Saturday between 10am - 7pm) or delivery within 10 miles of the studio (Friday - Saturday between 10am - 1pm). Delivery outside of this location and time range is available for a fee (starting from $10 based on zip code).';
+const orderDeliveryNote = 'All orders are available for scheduled complimentary pick-up in Seattle/Central District (Wednesday - Saturday between 10am - 7pm) or delivery within 10 miles of the studio (Wednesday - Saturday between 10am - 1pm). Delivery outside of this location and time range is available for a fee (starting from $10 based on zip code).';
 
 const preferenceNote = 'While we\'ll try to accommodate any flower preferences, the overall selection of flowers is designer\'s choice based on your color palette preferences, and seasonal and market availability. The example photos shown are for reference only on style and size. The final arrangement will be unique to your order.';
 
 const disclaimerNote = 'Note that due to the perishable nature of our work, all sales are final.';
+
+const budgetOptionsByArrangement = {
+  'Classic bouquet': ['$100 - $150', '$150 - $200', '$200+'],
+  'Signature bouquet': ['$180 - $230', '$230 - $280', '$280+'],
+  'Classic arrangement': ['$100 - $150', '$150 - $200', '$200+'],
+  'Signature arrangement': ['$200 - $250', '$250 - $300', '$300+'],
+  'Subscription arrangement': ['$100 - $150', '$150 - $200', '$200+'],
+};
+
+const getBudgetOptions = (arrangement) =>
+  budgetOptionsByArrangement[arrangement] || [
+    'Select an arrangement first'
+  ];
+
+const getFulfillmentTimeDescription = (fulfillment) => {
+  if (fulfillment === 'Pick-up') {
+    return 'Pick-up is available near Central District (Wednesday-Saturday between 10am - 7pm).';
+  }
+  if (fulfillment === 'Delivery') {
+    return 'Delivery is available within 10 miles of the studio (Wednesday - Saturday between 10am - 1pm). Delivery outside of this location and time range is available for a fee (starting from $10 based on zip code).';
+  }
+  return 'Choose pick-up or delivery to see the available time frame.';
+};
 
 const serviceItems = [
   {
@@ -29,7 +52,6 @@ const serviceItems = [
       { label: 'Classic (starting from $100)', text: 'Our just-because bouquet full of seasonal blooms and greenery to bring a little joy and beauty into everyday moments.' },
       { label: 'Signature (starting from $180)', text: 'Our signature bouquet featuring a beautiful mix of seasonal and premium blooms, thoughtfully designed to make someone feel truly special.' },
     ],
-    ctaLabel: 'Inquire',
     images: [
       { src: '/images/orange-summer-bouquet1.jpg', alt: 'A hand-tied classic bouquet with warm-toned summer blooms wrapped in orange and cream paper with an orange ribbon. Seasonal flowers featured include orange marigolds, deep red dahlias, chocolate cosmos, orange and red rudbeckia, yellow solidago, and deep red carnations.', caption: 'Classic bouquet' },
       { src: '/images/orange-summer-bouquet3.jpg', alt: 'A hand-tied classic bouquet featuring orange marigolds, yellow and peach dahlias, yellow solidago, and peach roses wrapped in peachy and white wrapping paper and tied with a light orange ribbon.', caption: 'Classic bouquet' },
@@ -45,7 +67,6 @@ const serviceItems = [
       { label: 'Classic (starting from $100)', text: 'Our classic arrangement of fresh blooms and lush greenery designed to brighten and bring an extra bit of joy to your space.' },
       { label: 'Signature (starting from $200)', text: 'Our signature arrangement is perfect if you need a bit more of a statement piece for your space or if you\'re hosting.' },
     ],
-    ctaLabel: 'Inquire',
     images: [
       { src: '/images/pink-peony-arrangement.jpg', alt: 'A signature flower arrangement with romantic lush garden vibes featuring pink peonies, pink and cream ranunculus, cream and yellow butterfly ranunculus, pink sweetpea vines, and white scabiosas.', caption: 'Signature arrangement' },
       { src: '/images/dahlia-meadow-arrangement.jpg', alt: 'A classic flower arrangement giving meadowy vibes featuring flowy ferns, yellow solidago, peachy dahlias, purple campanula bellflowers, and orange-red coreopsis.', caption: 'Classic arrangement' },
@@ -61,7 +82,6 @@ const serviceItems = [
     bulletList: [
       { label: 'Classic (starting from $100)', text: 'Our classic arrangement of fresh blooms and lush greenery designed to brighten and bring an extra bit of joy to your space.' },
     ],
-    ctaLabel: 'Inquire',
     images: [
       { src: '/images/dahlia-meadow-arrangement2.jpg', alt: 'A classic flower arrangement giving meadowy vibes featuring flowy ferns, yellow solidago, peachy dahlias and purple scabiosas.', caption: 'Classic arrangement' },
       { src: '/images/fall-dahlia-arrangement.jpg', alt: 'A classic flower arrangement with orange and burgundy dahlias, marigolds and carnations.', caption: 'Classic arrangement' }
@@ -81,8 +101,8 @@ function getMinimumOrderDate() {
 }
 
 const flowerOrderFields = [
-  { name: 'name', label: 'Full name', autoComplete: 'name', required: true },
-  { name: 'email', label: 'Email', type: 'email', autoComplete: 'email', required: true },
+  { name: 'name', label: 'Full name', autoComplete: 'name', required: true, description: 'We\'ll use this as the sender name for deliveries unless otherwise specified.' },
+  { name: 'email', label: 'Email', type: 'email', autoComplete: 'email', required: true, description: 'Receipts will be sent to this email address.' },
   { name: 'phone', label: 'Phone', type: 'tel', autoComplete: 'tel', required: true },
   {
     name: 'arrangement',
@@ -102,52 +122,109 @@ const flowerOrderFields = [
     label: 'Color preferences',
     required: true,
     placeholder: 'Select a color palette',
-    options: ['Soft pastels', 'White and green', 'Monochromatic', 'Other (please specify in additional notes)'],
+    options: ['Soft pastels', 'White and green', 'Monochromatic (designer\'s choice)', 'Other (please specify in additional notes)'],
+  },
+  {
+    name: 'budget',
+    label: 'Budget',
+    required: true,
+    placeholder: 'Select a budget range',
+    getOptions: getBudgetOptions,
   },
   {
     name: 'fulfillment',
     label: 'Pick-up or delivery',
     required: true,
+    gridRow: 4,
+    gridColumn: 1,
+    description: getFulfillmentTimeDescription,
     placeholder: 'Select pick-up or delivery',
     options: ['Pick-up', 'Delivery'],
   },
   {
+    name: 'includeCard',
+    label: 'Include a card?',
+    gridRow: 4,
+    gridColumn: 2,
+    type: 'checkbox',
+    showForPickup: true,
+  },
+  {
     name: 'date',
     label: 'Preferred pick-up or delivery date',
+    gridRow: 5,
+    gridColumn: 1,
+    description: getFulfillmentTimeDescription,
+    descriptionOnlyOnMobile: true,
     type: 'date',
     required: true,
   },
   {
     name: 'timeFrame',
     label: 'Preferred time frame',
-    placeholder: 'For example, 10am-12pm',
+    gridRow: 5,
+    gridColumn: 2,
+    description: getFulfillmentTimeDescription,
+    descriptionOnlyOnMobile: true,
+    placeholder: 'E.g., 11am',
     required: true,
   },
   {
     name: 'deliveryAddress',
     label: 'Delivery address',
+    gridRow: 6,
+    gridColumn: 1,
     autoComplete: 'street-address',
+    placeholder: 'Street address, unit, city, state, zip code',
     required: true,
     showForDelivery: true,
   },
   {
+    name: 'recipientName',
+    label: 'Recipient name',
+    gridRow: 6,
+    gridColumn: 2,
+    required: true,
+    showForCard: true,
+  },
+  {
     name: 'deliveryNotes',
     label: 'Delivery notes',
+    gridRow: 7,
+    gridColumn: 1,
+    description: "Please let us know of any special delivery instructions, such as if it's a gated community or requires a door/access code.",
+    type: 'textarea',
+    maxLength: 500,
     required: true,
     placeholder: 'E.g., leave at front door or frontdesk, call at door, etc.',
     showForDelivery: true,
   },
   {
-    name: 'referralSource',
-    label: 'How did you hear about me?',
-    placeholder: 'Select an option',
-    options: ['Google', 'Instagram', 'Pinterest', 'TikTok', 'Word of mouth', 'Other'],
+    name: 'cardMessage',
+    label: 'Card message',
+    gridRow: 7,
+    gridColumn: 2,
+    type: 'textarea',
+    description: 'Handwrittten message (max 200 characters) on a card to include with the flowers.',
+    maxLength: 200,
+    required: true,
+    showForCard: true,
   },
   {
     name: 'notes',
     label: 'Additional notes or requests',
+    gridRow: 8,
+    gridColumn: 1,
     type: 'textarea',
     placeholder: 'Share your color preferences, the vibe you have in mind, or flower preferences. Specific flowers depend on seasonal and market availability.',
+  },
+  {
+    name: 'referralSource',
+    label: 'How did you hear about me?',
+    gridRow: 8,
+    gridColumn: 2,
+    placeholder: 'Select an option',
+    options: ['Google', 'Instagram', 'Pinterest', 'TikTok', 'Word of mouth', 'Other'],
   },
 ];
 
@@ -219,7 +296,12 @@ export default function ShopFlowersPageClient() {
     Object.fromEntries(flowerOrderFields.map(({ name }) => [name, ''])),
   );
   const visibleOrderFields = flowerOrderFields.filter(
-    (field) => !field.showForDelivery || order.fulfillment === 'Delivery',
+    (field) =>
+      (!field.showForDelivery || order.fulfillment === 'Delivery') &&
+      (!field.showForPickup || order.fulfillment === 'Pick-up') &&
+      (!field.showForCard ||
+        order.fulfillment === 'Delivery' ||
+        (order.fulfillment === 'Pick-up' && order.includeCard)),
   );
   const currentFormStep = visibleOrderFields[activeFormStep];
   const formProgress = Math.round(((activeFormStep + 1) / visibleOrderFields.length) * 100);
@@ -230,21 +312,83 @@ export default function ShopFlowersPageClient() {
   }, [activeFormStep]);
 
   const updateOrder = (event) => {
-    const { name, value } = event.target;
+    const { name, type, checked, value } = event.target;
+    const nextValue = type === 'checkbox' ? checked : value;
+    if (name === 'date') {
+      const selectedDay = value ? new Date(`${value}T00:00:00`).getDay() : null;
+      const isUnavailable = selectedDay !== null && selectedDay <= 2;
+      event.target.setCustomValidity(
+        isUnavailable ? 'Please choose a Wednesday-Saturday date.' : '',
+      );
+      if (isUnavailable) {
+        event.target.value = '';
+        event.target.reportValidity();
+        setOrder((currentOrder) => ({ ...currentOrder, [name]: '' }));
+        return;
+      }
+    }
     if (!hasTrackedOrderStart.current && window.gtag) {
       hasTrackedOrderStart.current = true;
       trackEvent('start_flower_order_inquiry', 'form');
     }
-    setOrder((currentOrder) => ({ ...currentOrder, [name]: value }));
+    setOrder((currentOrder) => {
+      const updatedOrder = { ...currentOrder, [name]: nextValue };
+      if (
+        name === 'arrangement' &&
+        !getBudgetOptions(nextValue).includes(currentOrder.budget)
+      ) {
+        updatedOrder.budget = '';
+      }
+      return updatedOrder;
+    });
   };
 
-  const renderOrderField = (field, ref) => (
-    <label className="events-field" key={field.name}>
+  const renderOrderField = (field, ref, isMobileView = false) => {
+    const options = field.getOptions
+      ? field.getOptions(order.arrangement)
+      : field.options;
+    const isPickupCardField =
+      order.fulfillment === 'Pick-up' && order.includeCard;
+    const isPickupWithoutCard =
+      order.fulfillment === 'Pick-up' && !order.includeCard;
+    const gridRow =
+      isPickupCardField && field.name === 'recipientName'
+        ? 7
+        : isPickupCardField && field.name === 'cardMessage'
+          ? 7
+          : isPickupWithoutCard &&
+              (field.name === 'notes' || field.name === 'referralSource')
+            ? 7
+          : field.gridRow;
+    const gridColumn =
+      isPickupCardField && field.name === 'recipientName'
+        ? 1
+        : isPickupCardField && field.name === 'cardMessage'
+          ? 2
+          : field.gridColumn;
+
+    return (
+      <label
+        className={`events-field ${field.type === 'checkbox' ? 'events-field-checkbox' : ''}`}
+        key={field.name}
+        style={
+          !isMobileView && gridRow
+            ? { gridRow, gridColumn }
+            : undefined
+        }
+      >
       <span>
         {field.label}
         {field.required && <span aria-hidden="true"> *</span>}
       </span>
-      {field.options ? (
+      {field.description && (!field.descriptionOnlyOnMobile || isMobileView) && (
+        <small className="events-field-description">
+          {typeof field.description === 'function'
+            ? field.description(order.fulfillment)
+            : field.description}
+        </small>
+      )}
+      {options ? (
         <select
           ref={ref}
           name={field.name}
@@ -253,7 +397,7 @@ export default function ShopFlowersPageClient() {
           required={field.required}
         >
           <option value="" disabled>{field.placeholder}</option>
-          {field.options.map((option) => (
+          {options.map((option) => (
             <option value={option} key={option}>{option}</option>
           ))}
         </select>
@@ -264,6 +408,7 @@ export default function ShopFlowersPageClient() {
           value={order[field.name]}
           onChange={updateOrder}
           rows="5"
+          maxLength={field.maxLength}
           placeholder={field.placeholder}
           required={field.required}
         />
@@ -274,14 +419,19 @@ export default function ShopFlowersPageClient() {
           type={field.type || 'text'}
           autoComplete={field.autoComplete}
           min={field.type === 'date' ? getMinimumOrderDate() : undefined}
-          value={order[field.name]}
+          value={field.type === 'checkbox' ? undefined : order[field.name]}
+          checked={
+            field.type === 'checkbox' ? Boolean(order[field.name]) : undefined
+          }
           onChange={updateOrder}
+          maxLength={field.maxLength}
           placeholder={field.placeholder}
           required={field.required}
         />
       )}
-    </label>
-  );
+      </label>
+    );
+  };
 
   const handleOrderSubmit = (event) => {
     event.preventDefault();
@@ -312,11 +462,27 @@ export default function ShopFlowersPageClient() {
       `Email: ${order.email}`,
       `Phone: ${order.phone}`,
       `Flower order: ${order.arrangement}`,
+      `Budget: ${order.budget}`,
       `Pick-up or delivery: ${order.fulfillment}`,
       ...(order.fulfillment === 'Delivery'
         ? [
           `Delivery address: ${order.deliveryAddress}`,
           `Delivery notes: ${order.deliveryNotes}`,
+          `Recipient name: ${order.recipientName}`,
+          `Card message: ${order.cardMessage}`,
+          `Signed/From: ${order.signedFrom}`,
+        ]
+        : []),
+      ...(order.fulfillment === 'Pick-up'
+        ? [
+          `Include a card: ${order.includeCard ? 'Yes' : 'No'}`,
+          ...(order.includeCard
+            ? [
+              `Recipient name: ${order.recipientName}`,
+              `Card message: ${order.cardMessage}`,
+              `Signed/From: ${order.signedFrom}`,
+            ]
+            : []),
         ]
         : []),
       `Preferred date: ${order.date}`,
@@ -348,44 +514,7 @@ export default function ShopFlowersPageClient() {
         </nav>
       </div>
 
-      <div className="service-section-list">
-        {serviceItems.map((item) => (
-          <article key={item.id} id={item.id} className="section-card service-detail-card">
-            <div className="service-detail-copy">
-              <h3>{item.title}</h3>
-              <p>{item.intro} {item.preferenceNote || preferenceNote}</p>
-              <br/>
-              <ul>
-                {item.bulletList.map((bullet) => (
-                  <li key={bullet.label}>
-                    <b>{bullet.label}</b>: {bullet.text}
-                  </li>
-                ))}
-              </ul>
-              <br/>
-              <p>{item.orderDeliveryNote || orderDeliveryNote} {item.orderNote}</p>
-              <br/>
-              <p><b>{item.disclaimerNote || disclaimerNote}</b></p>
-              <br/>
-              <a
-                href="#flower-order"
-                className="button"
-                aria-label={`Inquire about ${item.title.toLowerCase()}`}
-                onClick={() => trackEvent('navigation_click_flowerorder', 'internal_link', { destination: '#flower-order' })}
-              >
-                {item.ctaLabel}
-              </a>
-            </div>
-            <ServiceCarousel images={item.images} title={item.title} />
-          </article>
-        ))}
-      </div>
-        <br/>
-      <section
-        className="events-form-section"
-        id="flower-order"
-        aria-labelledby="flower-order-title"
-      >
+      <section className="events-form-section" id="flower-order" aria-labelledby="flower-order-title">
         <div className="section-header">
           <h2 id="flower-order-title">Flower order form</h2>
           <p>
@@ -422,7 +551,7 @@ export default function ShopFlowersPageClient() {
             >
               <span style={{ width: `${formProgress}%` }} />
             </div>
-            {renderOrderField(currentFormStep, formFieldRef)}
+            {renderOrderField(currentFormStep, formFieldRef, true)}
             <div className="events-form-submit">
               <div className="events-form-navigation">
                 {activeFormStep > 0 && (
@@ -438,15 +567,42 @@ export default function ShopFlowersPageClient() {
                   {activeFormStep === visibleOrderFields.length - 1 ? 'Prepare order email' : 'Continue'}
                 </button>
               </div>
-              <p>
-                This opens your email app with the order details for you to
-                review and send. You can also email us at{' '}
-                <a href={`mailto:${studioEmailAddress}`}>{studioEmailAddress}</a>.
-              </p>
+              {activeFormStep === visibleOrderFields.length - 1 && (
+                <p>
+                  This opens your email app with the order details for you to
+                  review and send. You can also email us at{' '}
+                  <a href={`mailto:${studioEmailAddress}`}>{studioEmailAddress}</a>.
+                </p>
+              )}
             </div>
           </div>
         </form>
       </section>
+      
+      <div className="service-section-list">
+        {serviceItems.map((item) => (
+          <article key={item.id} id={item.id} className="section-card service-detail-card">
+            <div className="service-detail-copy">
+              <h3>{item.title}</h3>
+              <p>{item.intro} {item.preferenceNote || preferenceNote}</p>
+              <br/>
+              <ul>
+                {item.bulletList.map((bullet) => (
+                  <li key={bullet.label}>
+                    <b>{bullet.label}</b>: {bullet.text}
+                  </li>
+                ))}
+              </ul>
+              <br/>
+              <p>{item.orderDeliveryNote || orderDeliveryNote} {item.orderNote}</p>
+              <br/>
+              <p><b>{item.disclaimerNote || disclaimerNote}</b></p>
+              <br/>
+            </div>
+            <ServiceCarousel images={item.images} title={item.title} />
+          </article>
+        ))}
+      </div>
     </section>
   );
 }
