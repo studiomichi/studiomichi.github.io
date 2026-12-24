@@ -347,6 +347,19 @@ export default function ShopFlowersPageClient() {
     const options = field.getOptions
       ? field.getOptions(order.arrangement)
       : field.options;
+    const showDescription =
+      field.description &&
+      (!field.descriptionOnlyOnMobile || isMobileView);
+    const description = showDescription
+      ? typeof field.description === 'function'
+        ? field.description(order.fulfillment)
+        : field.description
+      : undefined;
+    const viewName = isMobileView ? 'mobile' : 'desktop';
+    const labelId = `flower-order-${field.name}-${viewName}-label`;
+    const descriptionId = description
+      ? `flower-order-${field.name}-${viewName}-description`
+      : undefined;
     const isPickupCardField =
       order.fulfillment === 'Pick-up' && order.includeCard;
     const isPickupWithoutCard =
@@ -377,15 +390,13 @@ export default function ShopFlowersPageClient() {
             : undefined
         }
       >
-      <span>
+      <span id={labelId}>
         {field.label}
         {field.required && <span aria-hidden="true"> *</span>}
       </span>
-      {field.description && (!field.descriptionOnlyOnMobile || isMobileView) && (
-        <small className="events-field-description">
-          {typeof field.description === 'function'
-            ? field.description(order.fulfillment)
-            : field.description}
+      {description && (
+        <small id={descriptionId} className="events-field-description">
+          {description}
         </small>
       )}
       {options ? (
@@ -395,6 +406,8 @@ export default function ShopFlowersPageClient() {
           value={order[field.name]}
           onChange={updateOrder}
           required={field.required}
+          aria-labelledby={labelId}
+          aria-describedby={descriptionId}
         >
           <option value="" disabled>{field.placeholder}</option>
           {options.map((option) => (
@@ -411,6 +424,8 @@ export default function ShopFlowersPageClient() {
           maxLength={field.maxLength}
           placeholder={field.placeholder}
           required={field.required}
+          aria-labelledby={labelId}
+          aria-describedby={descriptionId}
         />
       ) : (
         <input
@@ -427,6 +442,8 @@ export default function ShopFlowersPageClient() {
           maxLength={field.maxLength}
           placeholder={field.placeholder}
           required={field.required}
+          aria-labelledby={labelId}
+          aria-describedby={descriptionId}
         />
       )}
       </label>

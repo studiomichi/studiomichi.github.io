@@ -31,7 +31,7 @@ export default function FlowerCarePageClient() {
       <div className="care-grid">
         {careTips.map((item, index) => (
           <div key={index} className="care-card">
-            <h3>{item.title}</h3>
+            <h2 className="card-heading">{item.title}</h2>
             <p>{item.description}</p>
           </div>
         ))}

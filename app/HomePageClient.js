@@ -36,7 +36,7 @@ export default function HomePageClient() {
           height="900"
         />
         <div className="hero-overlay">
-          <p className="brand-slogan">whimsical blooms for everyday moments</p>
+          <h1 className="brand-slogan">whimsical blooms for everyday moments</h1>
           <div className="hero-actions">
             <Link
               className="button hero-button-secondary"
@@ -96,7 +96,7 @@ export default function HomePageClient() {
         </div>
       </div>
 
-      <div className="home-gallery" aria-label="Studio Michi gallery">
+      <div className="home-gallery" role="group" aria-label="Studio Michi gallery">
         {[1, 2, 3, 4, 5, 6].map((index) => (
           <img
             key={index}

@@ -21,6 +21,7 @@ const footerLinks = [
   { href: '/faq', label: 'FAQ' },
   { href: '/flower-care', label: 'Flower Care' },
   { href: '/contact', label: 'Contact' },
+  { href: '/terms-and-conditions', label: 'Terms & Conditions' },
   { href: '/privacy-policy', label: 'Privacy Policy' },
 ];
 

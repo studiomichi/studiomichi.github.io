@@ -50,7 +50,7 @@ export default function CeramicsPageClient() {
         <p>If you're interested in any of these available pieces for local pick-up/delivery, <a href={ceramicsInquiryHref} aria-label="Email Studio Michi for ceramics inquiries" onClick={() => trackEvent('external_link_click_ceramics', 'external_link', { destination: ceramicsInquiryHref })}>feel free to reach out via email</a>!</p>
       </div>
 
-      <div className="ceramic-gallery" aria-label="Studio Michi ceramic gallery">
+      <div className="ceramic-gallery" role="group" aria-label="Studio Michi ceramic gallery">
         {galleryImages.map((image) => (
           <figure key={image.src} className="ceramic-gallery-item">
             <div className="ceramic-gallery-visual">
@@ -63,7 +63,7 @@ export default function CeramicsPageClient() {
       </div>
       <br/>
       <div className="ceramic-care-card">
-        <h3>Ceramic care instructions</h3>
+        <h2 className="card-heading">Ceramic care instructions</h2>
         <ul>
           <li>Dishwasher-safe, but may shorten its lifespan. Gentle hand washing is recommended.</li>
           <li>Allow the ceramic piece to dry thoroughly between washes.</li>
