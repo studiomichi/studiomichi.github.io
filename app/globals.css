@@ -335,7 +335,8 @@ h2 {
   font-size: clamp(1.8rem, 2.2vw, 2.5rem);
 }
 
-h3 {
+h3,
+h2.card-heading {
   font-size: clamp(1.6rem, 2vw, 2.2rem);
 }
 
@@ -691,7 +692,8 @@ select {
   border: 1px solid var(--color-border);
   box-shadow: 0 10px 20px rgba(44, 42, 40, 0.04);
 
-  h3 {
+  h3,
+  h2.card-heading {
     margin: 0;
     font-size: clamp(1.5rem, 2vw, 2rem);
   }
@@ -804,7 +806,8 @@ select {
     border: 1px solid var(--color-border);
   }
 
-  h3 {
+  h3,
+  h2.card-heading {
     font-size: clamp(1.35rem, 1.7vw, 1.7rem);
   }
 
