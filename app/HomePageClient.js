@@ -36,7 +36,8 @@ export default function HomePageClient() {
           height="900"
         />
         <div className="hero-overlay">
-          <h1 className="brand-slogan">whimsical blooms for everyday moments</h1>
+          <h1 className="brand-slogan">where your path blooms</h1>
+          <h3 className="hero-subtitle">whimsical blooms for everyday moments</h3>
           <div className="hero-actions">
             <Link
               className="button hero-button-secondary"
@@ -60,7 +61,6 @@ export default function HomePageClient() {
 
       <div className="page-content-block story-layout">
         <div className="story-copy">
-          <p className="eyebrow">Where your path blooms</p>
           <h2>Our story</h2>
           <p>
             Studio Michi is a floral design studio based in Seattle, Washington offering thoughtful flower arrangements for any moment. Our designs are inspired and guided by the natural movement, texture, and whimsy of flowers. We aim to make sustainable choices at each step of our process, from sourcing seasonal and local blooms when possible, designing without floral foam, to gifting leftover blooms to the community.

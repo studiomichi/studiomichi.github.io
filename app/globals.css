@@ -301,6 +301,22 @@ main {
   text-shadow: 0 2px 8px rgba(255, 255, 255, 0.18);
 }
 
+.hero-overlay h1.brand-slogan {
+  white-space: nowrap;
+}
+
+.hero-subtitle {
+  margin: 0;
+  font-size: clamp(1rem, 2.5vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  font-family: var(--font-lato), sans-serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-brand);
+  text-shadow: 0 2px 8px rgba(255, 255, 255, 0.18);
+}
+
 .hero-actions {
   display: flex;
   gap: 1rem;
@@ -1205,6 +1221,33 @@ select {
 }
 
 @media (max-width: 640px) {
+  .hero-full-width {
+    display: grid;
+    min-height: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .hero-full-width::before {
+    display: none;
+  }
+
+  .hero-image {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .hero-overlay {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 2rem 1.25rem;
+    background: var(--color-hero-overlay);
+  }
+
   .nav-bar {
     position: relative;
     display: flex;

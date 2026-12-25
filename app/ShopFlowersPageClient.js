@@ -522,7 +522,6 @@ export default function ShopFlowersPageClient() {
   return (
     <section className="page page-services">
       <div className="section-header">
-        <p className="eyebrow">Flower offerings</p>
         <h1>Shop Flowers</h1>
         <nav className="service-nav" aria-label="Jump to service sections">
           <a href="#bouquets" className="service-pill" aria-label="Jump to bouquets section" onClick={() => trackEvent('navigation_click_bouquets', 'internal_link', { destination: '#bouquets' })}>Bouquets</a>

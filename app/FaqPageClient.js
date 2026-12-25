@@ -120,8 +120,7 @@ export default function FaqPageClient() {
 
       <section className="page page-faq">
         <div className="section-header">
-          <p className="eyebrow">Frequently asked questions</p>
-          <h1>FAQ</h1>
+          <h1>Frequently Asked Questions</h1>
           <nav className="service-nav" aria-label="Jump to FAQ sections">
             {faqSections.map((section) => (
               <a
