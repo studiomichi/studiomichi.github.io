@@ -19,7 +19,6 @@ export default function ContactPageClient() {
   return (
     <section className="page page-contact">
       <div className="section-header">
-        <p className="eyebrow">Let&apos;s talk flowers</p>
         <h1>Contact</h1>
         <p>
           For flower orders, please fill out and submit our flower order form. For any other inquiries, send us an email at <b>{studioEmailAddress}</b>. We&apos;ll get back to you within 1-3 days. For a quicker response, DM us on <b><a href="https://www.instagram.com/studiomichico/" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('external_link_click_instagram', 'external_link', { destination: 'https://www.instagram.com/studiomichico/' })}>Instagram</a></b>!

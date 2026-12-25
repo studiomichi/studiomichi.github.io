@@ -37,7 +37,6 @@ export default function CeramicsPageClient() {
   return (
     <section className="page page-ceramics">
       <div className="section-header">
-        <p className="eyebrow">Small-batch ceramics</p>
         <h1>Ceramics</h1>
         <p>
           I occasionally make hand-thrown ceramic pieces. Because these are in small batches, they are only available at a limited number of markets/pop-ups and for local pick-up/delivery. Follow <b><a href="https://www.instagram.com/studiomichico/" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('external_link_click_StudioMichiInstagram', 'external_link', { destination: 'https://www.instagram.com/studiomichico/' })}>Studio Michi on Instagram</a></b> for the latest updates!

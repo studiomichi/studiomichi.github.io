@@ -23,7 +23,6 @@ export default function FlowerCarePageClient() {
   return (
     <section className="page page-flower-care">
       <div className="section-header">
-        <p className="eyebrow">Enjoying your flowers</p>
         <h1>Flower Care</h1>
         <p>Flowers are not meant to last forever; they&apos;re a reminder to enjoy and appreciate the beauty and the moment. Our arrangements typically last 5-7 days depending on the type of flowers. With thoughtful care, your floral arrangement can last longer and continue to naturally open up.</p>
       </div>

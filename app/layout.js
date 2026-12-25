@@ -1,7 +1,14 @@
 import './globals.css';
 import { Suspense } from 'react';
+import { Lato } from 'next/font/google';
 import PageFrame from './components/PageFrame';
 import GoogleAnalytics from './components/GoogleAnalytics';
+
+const lato = Lato({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  variable: '--font-lato',
+});
 
 export const metadata = {
   metadataBase: new URL('https://studiomichi.co'),
@@ -60,7 +67,7 @@ export default function RootLayout({ children }) {
 
   return (
     <html lang="en">
-      <body>
+      <body className={lato.variable}>
         <Suspense fallback={null}>
           <GoogleAnalytics />
         </Suspense>
